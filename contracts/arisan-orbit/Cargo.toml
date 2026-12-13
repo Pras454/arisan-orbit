@@ -1,0 +1,18 @@
+[package]
+name = "arisan-orbit"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# Pin the exact version that matches the installed Stellar CLI at deploy time
+# (see docs/INTEGRATION.md). Not compiled yet in this workspace: no cargo/stellar CLI here.
+soroban-sdk = "30"
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
