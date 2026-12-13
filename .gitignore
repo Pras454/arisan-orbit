@@ -1,0 +1,9 @@
+.tools/
+target/
+node_modules/
+*.wasm
+# local RPC-relay scratch (VM proxy workaround) — never publish
+relay.py
+relay.log
+# deployment evidence is downloaded from Actions artifacts, not committed raw
+evidence/
