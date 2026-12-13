@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arisan Orbit — trustless rotating savings on Stellar</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#0b1020;color:#eef1ff}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+.card{background:#161d38;border:1px solid #2a3560;border-radius:14px;padding:18px;margin:14px 0}
+button{background:#7c5cff;color:#fff;border:0;border-radius:9px;padding:9px 14px;cursor:pointer;font-weight:600}
+button.ghost{background:#26305c} button:disabled{opacity:.45;cursor:not-allowed}
+input{background:#0b1020;color:#eef1ff;border:1px solid #2a3560;border-radius:8px;padding:8px;width:100%;box-sizing:border-box}
+label{font-size:13px;color:#aab4e0;display:block;margin:10px 0 4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid #232c52}
+.pill{background:#26305c;border-radius:99px;padding:2px 10px;font-size:12px}.ok{color:#5eeaa0}.warn{color:#ffd166}
+small{color:#aab4e0}code{color:#c9b8ff}
+</style></head><body><main>
+<h1>🪐 Arisan Orbit</h1>
+<p>A rotating savings circle (<em>arisan</em>) without a trusted treasurer. Every member contributes the same
+amount each round; the whole pot goes to one member per round until everyone has received once.
+On Stellar, a Soroban contract holds the pot — the organizer cannot run off with it.</p>
+<p><span class="pill">Stellar Hacks: Full Orbit</span> <span class="pill">payments / stablecoins</span>
+<span class="pill warn">demo: local simulation — contract not deployed yet</span></p>
+
+<div class="card"><h2>1 · Create a circle</h2>
+<label>Members (comma separated)</label><input id="members" value="Sari, Budi, Rina, Agus">
+<label>Contribution per round (XLM, testnet)</label><input id="amount" type="number" value="10" min="0.1" step="0.1">
+<label>Order seed (same seed = same payout order for everyone)</label><input id="seed" value="keluarga-besar">
+<p><button id="create">Create circle</button></p><small id="order"></small></div>
+
+<div class="card" id="roundCard" hidden><h2 id="roundTitle"></h2><div id="memberRows"></div>
+<p id="pot"></p>
+<p><button id="payout">Release pot to recipient</button>
+<button id="force" class="ghost">Deadline passed — release short pot</button></p>
+<small>Release is blocked until everyone contributed. Forcing records the shortfall against missing members; it never invents money.</small></div>
+
+<div class="card"><h2>History</h2><div id="history"><small>No rounds yet.</small></div></div>
+
+<div class="card"><h2>Stellar testnet (read-only check)</h2>
+<p><small>Live read from Horizon testnet — no wallet, no signing, no funds.</small></p>
+<p><button id="horizon" class="ghost">Check latest testnet ledger</button></p>
+<p id="horizonOut"><small>Not checked yet.</small></p></div>
+</main>
+<script src="src/logic.js"></script>
+<script>
+const L = window.ArisanOrbit; let circle = null;
+const $ = id => document.getElementById(id);
+function render() {
+  if (!circle) return;
+  const st = L.roundStatus(circle);
+  $('roundCard').hidden = false;
+  $('order').textContent = 'Payout order: ' + circle.order.join(' → ');
+  $('roundTitle').textContent = circle.finished ? 'Circle finished 🎉'
+    : `Round ${st.round}/${st.totalRounds} — pot goes to ${st.recipient}`;
+  $('memberRows').innerHTML = circle.members.map(m => {
+    const paid = (circle.paidThisRound[m] || 0) >= circle.contributionStroops;
+    return `<div class="row"><span>${m} ${m === st.recipient ? '<span class="pill">recipient</span>' : ''}</span>
+      <span>${paid ? '<span class="ok">contributed ✓</span>' :
+        `<button data-pay="${m}" ${circle.finished ? 'disabled' : ''}>Contribute ${L.stroopsToXlm(circle.contributionStroops)} XLM</button>`}</span></div>`;
+  }).join('');
+  document.querySelectorAll('[data-pay]').forEach(b => b.onclick = () => {
+    L.contribute(circle, b.dataset.pay, circle.contributionStroops); render();
+  });
+  $('pot').innerHTML = `Pot: <b>${L.stroopsToXlm(st.potStroops)} / ${L.stroopsToXlm(st.targetPotStroops)} XLM</b>` +
+    (st.missing.length && !circle.finished ? ` · waiting for: ${st.missing.join(', ')}` : '');
+  $('payout').disabled = !st.readyToPayout;
+  $('force').disabled = circle.finished || st.readyToPayout;
+  $('history').innerHTML = circle.history.length ? circle.history.map(h =>
+    `<div class="row"><span>Round ${h.round} → <b>${h.recipient}</b></span><span>${L.stroopsToXlm(h.potStroops)} XLM` +
+    (h.shortfallStroops ? ` <span class="warn">(short ${L.stroopsToXlm(h.shortfallStroops)} XLM, missing: ${h.missing.join(', ')})</span>` : '') +
+    `</span></div>`).join('') : '<small>No rounds yet.</small>';
+}
+$('create').onclick = () => {
+  try {
+    circle = L.createCircle({
+      members: $('members').value.split(',').map(s => s.trim()).filter(Boolean),
+      contributionStroops: L.xlmToStroops(parseFloat($('amount').value)),
+      seed: $('seed').value,
+    }); render();
+  } catch (e) { alert(e.message); }
+};
+$('payout').onclick = () => { L.payout(circle); render(); };
+$('force').onclick = () => { L.payout(circle, { force: true }); render(); };
+$('horizon').onclick = async () => {
+  $('horizonOut').textContent = 'Checking…';
+  try {
+    const r = await fetch('https://horizon-testnet.stellar.org/ledgers?order=desc&limit=1');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    const rec = j._embedded.records[0];
+    $('horizonOut').innerHTML = `Latest testnet ledger: <code>#${rec.sequence}</code> · closed <code>${rec.closed_at}</code> · base fee <code>${rec.base_fee_in_stroops} stroops</code>`;
+  } catch (e) { $('horizonOut').innerHTML = '<span class="warn">Could not reach Horizon testnet: ' + e.message + '</span>'; }
+};
+$('create').click();
+</script></body></html>
