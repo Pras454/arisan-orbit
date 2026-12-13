@@ -20,16 +20,17 @@ when everyone has paid, and after a deadline a short pot can be force-released
 with the shortfall recorded against missing members — never invented.
 
 Working now: a zero-dependency web demo simulating a full circle, tested
-circle logic (node:test), a read-only live Horizon testnet check, and the
-Soroban contract source mirroring the same rules. Next before the deadline:
-compile + deploy the contract to Stellar testnet and wire the demo to it.
+circle logic (node:test, 6/6), a read-only live Horizon testnet check, and
+the Soroban contract deployed on Stellar testnet 12 Dec 2026
+(CAWW367POWQKUUPE247FA56VKCODTPXBU5TQK56IXUAITCFJNFDRPCC4) with a full
+cycle proven on-chain. Canonical paste-ready fields: ../SUBMIT.md.
 
 ## Links to fill at submit time
 
-- Repo: (publish this folder first)
-- Demo: (host `index.html` or attach video)
-- Contract ID (testnet): — pending deploy, do not claim until live
-- Demo video: — pending
+- Repo: https://github.com/Pras454/arisan-orbit
+- Demo: https://pras454.github.io/arisan-orbit/
+- Contract ID (testnet): CAWW367POWQKUUPE247FA56VKCODTPXBU5TQK56IXUAITCFJNFDRPCC4
+- Demo video: https://youtu.be/_ysxVK6p3Dw
 
 ## Verified event facts (public sources, 2026-12-12) — confirm on official page
 
