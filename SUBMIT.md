@@ -32,12 +32,12 @@ Arisan is Indonesia's everyday savings circle: members contribute the same amoun
 Deployed and proven on Stellar testnet: contract CAWW367POWQKUUPE247FA56VKCODTPXBU5TQK56IXUAITCFJNFDRPCC4 ran a full cycle on 12 Dec 2026 — init (2 members, 10 XLM each), two contributions, a 20 XLM payout to the round-0 recipient, and readback showing round=1 with member 2 next. The repo also ships a zero-dependency web demo simulating a full circle, tested circle logic (node:test, 6/6), and a read-only live Horizon testnet check.
 ```
 
-GitHub repo (create public `Pras454/arisan-orbit` in browser first — PAT cannot create repos, 403 verified 13 Dec 2026; then push the 15-file set in docs/STATUS.md, enable Pages):
+GitHub repo (public, created + files pushed 13 Dec 2026, verified live):
 ```
 https://github.com/Pras454/arisan-orbit
 ```
 
-Demo (GitHub Pages after repo exists; not live until then):
+Demo (GitHub Pages live + verified rendering 13 Dec 2026):
 ```
 https://pras454.github.io/arisan-orbit/
 ```
@@ -52,13 +52,25 @@ Explorer:
 https://stellar.expert/explorer/testnet/contract/CAWW367POWQKUUPE247FA56VKCODTPXBU5TQK56IXUAITCFJNFDRPCC4
 ```
 
-Demo video: `demo/arisan-orbit-demo.mp4` in this folder (English captions, 42s) — upload unlisted to YouTube in browser, paste link here.
+Transaction hashes (Stellar testnet, if the form asks for proof):
+```
+Upload 6aede94d3ee99d79c281ad0bcacfceeb8e7d9c31e5b27ae39ddfc446df62b460
+Deploy 20899e2042b81187df69850bb7011be97a5c99b2658096b00befe3744251f7cc
+Init 11b33ac4fce874b8e44ff1865eddbfb8d31dd4ffcc48ebe3770e699bc41fcea8
+Contribute 6cb90ab31306b1e9a863261ba61a9eed10548097bc04dcb588cb751965dd8d21
+Contribute ed608a4d17d045a119eba35af7152c8bdfcc3605842003cee4b152e44cdea780
+Payout 9af3377a99adb786980619912678b18f8c758b0486443ae27642bcc0de41dd90
+```
+
+Demo video (unlisted, uploaded 13 Dec 2026, AI-use: Yes):
+```
+https://youtu.be/_ysxVK6p3Dw
+```
 
 Team: Solo, Indonesia. Built with AI assistance (disclose if the form asks).
 
 ## Remaining steps (parent/browser, in order)
-1. Create public repo `Pras454/arisan-orbit` (empty, no README init).
-2. Builder pushes files via Contents API (workflow files may 403 — add in browser if so), enable Pages (main branch, root).
-3. Verify demo URL loads; upload video unlisted; paste video link above.
-4. 14 Dec 23:00 WIB: open official DoraHacks event page, register if needed, create BUIDL with fields above, screenshot proof.
-5. If winner: Didit ID + selfie + possible W-8BEN — Bagus personal step, unconfirmed.
+1. DONE 13 Dec 2026: public repo created, files pushed, Pages live, demo verified.
+2. DONE 13 Dec 2026: demo video unlisted https://youtu.be/_ysxVK6p3Dw
+3. 14 Dec 23:00 WIB: open official DoraHacks event page, register if needed, create BUIDL with fields above, screenshot proof.
+4. If winner: Didit ID + selfie + possible W-8BEN — Bagus personal step, unconfirmed.
