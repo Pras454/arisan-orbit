@@ -1,0 +1,1 @@
+{"description":"Trustless rotating savings circle (arisan) for Stellar/Soroban — Stellar Hacks: Full Orbit","name":"arisan-orbit","private":true,"scripts":{"start":"node src/server.js","test":"node --test test/logic.test.js"},"version":"0.1.0"}
