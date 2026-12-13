@@ -14,9 +14,11 @@
 Arisan is Indonesia's everyday savings circle: members contribute the same
 amount each round and take turns receiving the whole pot. Its weak point is
 the human treasurer holding everyone's cash. Arisan Orbit puts the pot in a
-Soroban contract instead: the payout order is derived deterministically from a
-shared seed, contributions are exact integer amounts, the pot releases only
-when everyone has paid, and after a deadline a short pot can be force-released
+Soroban contract instead: the payout order is fixed at circle creation (the
+demo derives it deterministically from a shared seed; the contract receives
+and validates that explicit order), contributions are exact integer amounts,
+the pot releases only when everyone has paid, and after a deadline a short pot
+can be force-released
 with the shortfall recorded against missing members — never invented.
 
 Working now: a zero-dependency web demo simulating a full circle, tested
@@ -25,7 +27,7 @@ the Soroban contract deployed on Stellar testnet 12 Dec 2026
 (CAWW367POWQKUUPE247FA56VKCODTPXBU5TQK56IXUAITCFJNFDRPCC4) with a full
 cycle proven on-chain. Canonical paste-ready fields: ../SUBMIT.md.
 
-## Links to fill at submit time
+## Links (filled; use at submit time)
 
 - Repo: https://github.com/Pras454/arisan-orbit
 - Demo: https://pras454.github.io/arisan-orbit/
