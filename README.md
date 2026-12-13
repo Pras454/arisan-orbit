@@ -6,7 +6,7 @@ In Indonesia, an *arisan* is how families, coworkers, and neighborhoods save tog
 
 ## How it works
 
-1. A circle is created with its members, a fixed contribution, and a payout order derived deterministically from a shared seed — same seed, same order for everyone, nobody can quietly reorder it.
+1. A circle is created with its members, a fixed contribution, and an explicit payout order passed to the contract at `init`. The contract validates that the order lists every member exactly once and then keeps it fixed — nobody can quietly reorder it. (The web demo can derive that order deterministically from a shared seed — same seed, same order for everyone — before passing it in; the contract itself takes the order, not a seed.)
 2. Each round, every member contributes exactly one share (integer stroops; no floats touch money).
 3. The pot is released to that round's recipient **only when everyone has contributed**.
 4. If the deadline passes with members missing, anyone can force-release the short pot. The shortfall is recorded against the missing members — the contract never invents money.
@@ -22,7 +22,7 @@ In Indonesia, an *arisan* is how families, coworkers, and neighborhoods save tog
 | Stellar testnet read | ✅ Demo fetches the latest ledger from Horizon testnet (read-only, no wallet/signing) |
 | On-chain deployment | ✅ **Deployed on Stellar testnet 12 Dec 2026** — contract `CAWW367POWQKUUPE247FA56VKCODTPXBU5TQK56IXUAITCFJNFDRPCC4` ([StellarExpert](https://stellar.expert/explorer/testnet/contract/CAWW367POWQKUUPE247FA56VKCODTPXBU5TQK56IXUAITCFJNFDRPCC4)). Full cycle proven on-chain: init (2 members, 10 XLM each) → contribute ×2 → payout of 20 XLM to the round-0 recipient → readback round=1, next recipient = member 2. |
 
-The JavaScript logic is a tested mirror of the contract rules, so the demo behaves exactly as the contract is specified to.
+The JavaScript logic is a tested mirror of the contract's contribution/payout rules; its seeded shuffle is a demo-side way to choose the explicit order the contract is initialized with.
 
 ## Run it
 
@@ -49,6 +49,6 @@ Arisan amounts are small and frequent, and members are often on phones in differ
 ## Roadmap
 
 1. Wire the web demo to the deployed contract (contribute/payout via wallet signing).
-2. Multi-member circles with a seeded shuffle order and shortfall penalties.
+2. Move the seeded shuffle on-chain (today it runs in the demo/logic layer; the contract receives the resulting explicit order) and add shortfall penalties.
 
 See `docs/INTEGRATION.md` for commands and `docs/SUBMISSION-DRAFT.md` for the draft entry text.
